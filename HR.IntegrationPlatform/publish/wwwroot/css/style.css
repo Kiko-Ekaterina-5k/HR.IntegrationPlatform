@@ -1,0 +1,612 @@
+﻿
+/* =========================================
+   HR INTEGRATION PLATFORM
+   Основные настройки
+========================================= */
+
+:root {
+    --primary: #4969a8;
+    --primary-dark: #354f87;
+    --primary-light: #edf2fa;
+    --background: #f4f6fb;
+    --surface: #ffffff;
+    --text: #26344d;
+    --muted: #78869d;
+    --border: #e4e9f2;
+    --success: #27966a;
+    --warning: #c18425;
+    --danger: #d04444;
+    --shadow: 0 8px 25px rgba(37, 55, 89, 0.06);
+}
+
+/* =========================================
+   Общие настройки
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container,
+.page {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.page {
+    padding-top: 35px;
+    padding-bottom: 50px;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text);
+    line-height: 1.3;
+}
+
+h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 19px;
+}
+
+p {
+    color: var(--muted);
+}
+
+/* =========================================
+   Шапка сайта
+========================================= */
+
+header {
+    background: linear-gradient( 120deg, var(--primary-dark), var(--primary) );
+    color: white;
+    padding: 30px 0;
+    box-shadow: 0 5px 20px rgba(37, 55, 89, 0.12);
+}
+
+    header h1 {
+        color: white;
+        margin-bottom: 5px;
+    }
+
+    header p {
+        color: rgba(255, 255, 255, 0.85);
+        margin: 0;
+        font-size: 15px;
+    }
+
+/* =========================================
+   Главная страница
+========================================= */
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.menu-card {
+    display: block;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .menu-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(37, 55, 89, 0.11);
+    }
+
+    .menu-card h2,
+    .menu-card h3 {
+        color: var(--primary-dark);
+        margin-top: 0;
+    }
+
+    .menu-card p {
+        margin-bottom: 0;
+    }
+
+/* =========================================
+   Кнопки
+========================================= */
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+    button:hover {
+        background: var(--primary-dark);
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+/* =========================================
+   Ссылки
+========================================= */
+
+a {
+    color: var(--primary);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .back-link:hover {
+        color: var(--primary-dark);
+        text-decoration: underline;
+    }
+
+/* =========================================
+   Карточки и блоки
+========================================= */
+
+.section-card,
+.result-card,
+.candidate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+}
+
+    .section-card h2 {
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+
+    .section-card > p {
+        margin-top: 0;
+        margin-bottom: 24px;
+    }
+
+/* =========================================
+   Вкладки
+========================================= */
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.tab-button {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+    .tab-button:hover {
+        background: var(--primary-light);
+        color: var(--primary-dark);
+    }
+
+    .tab-button.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+.tab-content {
+    display: none;
+}
+
+    .tab-content.active {
+        display: block;
+    }
+
+/* =========================================
+   Формы
+========================================= */
+
+form {
+    margin-top: 20px;
+}
+
+    form label {
+        display: flex;
+        align-items: center;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        min-width: 0;
+    }
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(73, 105, 168, 0.12);
+    }
+
+/* Форма загрузки: подписи слева, поля справа */
+
+#loadForm {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(200px, 1.2fr);
+    gap: 16px 22px;
+    align-items: center;
+}
+
+    #loadForm button {
+        grid-column: 1 / -1;
+        margin-top: 8px;
+        padding: 14px;
+    }
+
+/* Форма кандидатов */
+
+#candidatesForm {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(200px, 1.2fr);
+    gap: 15px 22px;
+    align-items: center;
+}
+
+    #candidatesForm h3,
+    #candidatesForm hr,
+    #candidatesForm button {
+        grid-column: 1 / -1;
+    }
+
+    #candidatesForm h3 {
+        margin: 14px 0 2px;
+        color: var(--primary-dark);
+        font-size: 18px;
+    }
+
+    #candidatesForm hr {
+        width: 100%;
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 8px 0;
+    }
+
+    #candidatesForm button {
+        margin-top: 10px;
+        padding: 14px;
+    }
+
+/* =========================================
+   Таблицы
+========================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+}
+
+th {
+    background: #f1f4fa;
+    color: var(--primary-dark);
+    font-weight: 650;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   Карточки результатов
+========================================= */
+
+.result-card {
+    margin-top: 20px;
+}
+
+    .result-card h3 {
+        margin-top: 0;
+    }
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.result-item {
+    background: #f5f7fc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    min-width: 0;
+}
+
+    .result-item strong {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .result-item span {
+        display: block;
+        font-size: 19px;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+/* =========================================
+   Индикаторы риска
+========================================= */
+
+.risk-high {
+    color: var(--danger);
+}
+
+.risk-medium {
+    color: var(--warning);
+}
+
+.risk-low {
+    color: var(--success);
+}
+
+/* =========================================
+   Карточки кандидатов
+========================================= */
+
+.candidate-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.candidate-card {
+    margin-top: 0;
+    padding: 22px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .candidate-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(37, 55, 89, 0.1);
+    }
+
+    .candidate-card h3 {
+        color: var(--primary-dark);
+        margin: 5px 0 12px;
+    }
+
+.candidate-score {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+.candidate-reason {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+}
+
+.candidate-place {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   Сообщения
+========================================= */
+
+.message {
+    margin-top: 15px;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: #f1f4fa;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+    .message.error {
+        background: #fff0f0;
+        color: #bd3434;
+    }
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   Подвал
+========================================= */
+
+footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+}
+
+    footer p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+/* =========================================
+   Адаптация для планшетов
+========================================= */
+
+@media (max-width: 800px) {
+    .container,
+    .page {
+        width: min(100% - 30px, 1200px);
+    }
+
+    .section-card,
+    .result-card {
+        padding: 20px;
+    }
+
+    .menu {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+/* =========================================
+   Адаптация для телефонов
+========================================= */
+
+@media (max-width: 600px) {
+    header {
+        padding: 24px 0;
+    }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+    .page {
+        padding-top: 24px;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab-button {
+        width: 100%;
+    }
+
+    #loadForm,
+    #candidatesForm {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+        #loadForm label,
+        #candidatesForm label {
+            margin-top: 8px;
+        }
+
+        #loadForm button,
+        #candidatesForm button,
+        #candidatesForm h3,
+        #candidatesForm hr {
+            grid-column: 1;
+        }
+
+    .section-card,
+    .result-card {
+        padding: 17px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .candidate-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+}

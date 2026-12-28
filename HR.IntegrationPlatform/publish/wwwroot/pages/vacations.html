@@ -1,0 +1,2138 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отпуска | HR Integration Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263445;
+        }
+
+        header {
+            background: #263b55;
+            color: white;
+            padding: 22px 40px;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 25px;
+            }
+
+            header p {
+                margin: 7px 0 0;
+                color: #d3deeb;
+            }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #2864a5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+            .back-link:hover {
+                text-decoration: underline;
+            }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #dce3eb;
+        }
+
+        .tab-button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px 7px 0 0;
+            background: #e4eaf1;
+            color: #34495e;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+            .tab-button:hover {
+                background: #d6e0eb;
+            }
+
+            .tab-button.active {
+                background: #2864a5;
+                color: white;
+            }
+
+        .section-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+            .section-card h2 {
+                margin-top: 0;
+                margin-bottom: 22px;
+                color: #263b55;
+                font-size: 21px;
+            }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+            .form-group.full-width {
+                grid-column: 1 / -1;
+            }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+            input:focus,
+            select:focus {
+                outline: none;
+                border-color: #2864a5;
+            }
+
+        button {
+            font-family: inherit;
+        }
+
+        .primary-button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #2864a5;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+            .primary-button:hover {
+                background: #1d4e83;
+            }
+
+        .secondary-button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #64748b;
+            color: white;
+            cursor: pointer;
+        }
+
+            .secondary-button:hover {
+                background: #475569;
+            }
+
+        .danger-button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            background: #dc5555;
+            color: white;
+            cursor: pointer;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+        }
+
+            .message.success {
+                display: block;
+                background: #e2f5e9;
+                color: #23683c;
+            }
+
+            .message.error {
+                display: block;
+                background: #fde8e8;
+                color: #a52a2a;
+            }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #edf2f7;
+            color: #263b55;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #fff1d6;
+            color: #946200;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .schedule-employee {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+            padding: 15px;
+            margin-top: 12px;
+            background: #f6f8fb;
+            border: 1px solid #e1e7ef;
+            border-radius: 7px;
+        }
+
+            .schedule-employee .form-group {
+                min-width: 0;
+            }
+
+        .schedule-result {
+            margin-top: 25px;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            padding: 18px;
+            border-radius: 8px;
+            background: #edf3fa;
+        }
+
+            .stat-card span {
+                display: block;
+                color: #64748b;
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            .stat-card strong {
+                font-size: 23px;
+                color: #2864a5;
+            }
+
+        .load-item {
+            margin: 12px 0;
+        }
+
+        .load-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .progress {
+            height: 12px;
+            background: #e5eaf0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #3c8cbd;
+            border-radius: 10px;
+        }
+
+        .empty-message {
+            color: #7b8794;
+            padding: 15px 0;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #edf3fa;
+            border-radius: 8px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .result-item {
+            padding: 14px;
+            background: white;
+            border-radius: 7px;
+        }
+
+            .result-item span {
+                display: block;
+                color: #64748b;
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            .result-item strong {
+                color: #2864a5;
+                font-size: 21px;
+            }
+
+        .reserve-total {
+            margin-top: 18px;
+            padding: 20px;
+            background: #e2f5e9;
+            border-radius: 8px;
+        }
+
+            .reserve-total span {
+                display: block;
+                color: #23683c;
+                margin-bottom: 8px;
+            }
+
+            .reserve-total strong {
+                font-size: 28px;
+                color: #23683c;
+            }
+
+        .info-text {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 750px) {
+            .form-grid,
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-employee {
+                grid-template-columns: 1fr;
+            }
+
+            .statistics {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                border-radius: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>HR Integration Platform</h1>
+        <p>Управление отпусками сотрудников</p>
+    </header>
+
+    <main>
+
+        <a href="../index.html" class="back-link">
+            ← На главную
+        </a>
+
+        <!-- ВКЛАДКИ -->
+
+        <div class="tabs">
+
+            <button type="button"
+                    class="tab-button active"
+                    data-tab="vacationsTab">
+                Заявки на отпуск
+            </button>
+
+            <button type="button"
+                    class="tab-button"
+                    data-tab="scheduleTab">
+                Годовой график отпусков
+            </button>
+
+            <button type="button"
+                    class="tab-button"
+                    data-tab="balanceTab">
+                Остаток отпуска и резерв
+            </button>
+
+        </div>
+
+        <!-- ВКЛАДКА 1: ЗАЯВКИ -->
+
+        <div id="vacationsTab" data-tab-content>
+
+            <section class="section-card">
+
+                <h2>Создание заявки на отпуск</h2>
+
+                <form id="vacationForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="employeeSelect">Сотрудник</label>
+
+                            <select id="employeeSelect" required>
+                                <option value="">
+                                    Загрузка сотрудников...
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Подразделение</label>
+
+                            <input type="text"
+                                   id="department"
+                                   placeholder="Например, IT"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experienceMonths">Стаж (месяцев)</label>
+
+                            <input type="number"
+                                   id="experienceMonths"
+                                   min="0"
+                                   value="0"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="desiredMonth">
+                                Желаемый месяц отпуска
+                            </label>
+
+                            <select id="desiredMonth" required>
+                                <option value="">Выберите месяц</option>
+                                <option value="1">Январь</option>
+                                <option value="2">Февраль</option>
+                                <option value="3">Март</option>
+                                <option value="4">Апрель</option>
+                                <option value="5">Май</option>
+                                <option value="6">Июнь</option>
+                                <option value="7">Июль</option>
+                                <option value="8">Август</option>
+                                <option value="9">Сентябрь</option>
+                                <option value="10">Октябрь</option>
+                                <option value="11">Ноябрь</option>
+                                <option value="12">Декабрь</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vacationDays">Количество дней</label>
+
+                            <input type="number"
+                                   id="vacationDays"
+                                   min="1"
+                                   max="365"
+                                   value="14"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Приоритет</label>
+
+                            <select id="priority" required>
+                                <option value="1">1 — Высокий</option>
+                                <option value="2" selected>2 — Средний</option>
+                                <option value="3">3 — Обычный</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="primary-button">
+                            Создать заявку
+                        </button>
+                    </div>
+
+                    <div id="vacationMessage" class="message"></div>
+
+                </form>
+
+            </section>
+
+            <section class="section-card">
+
+                <h2>Заявки на отпуск</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Сотрудник</th>
+                                <th>Подразделение</th>
+                                <th>Стаж</th>
+                                <th>Месяц</th>
+                                <th>Дней</th>
+                                <th>Приоритет</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="vacationsTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-message">
+                                    Загрузка заявок...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ВКЛАДКА 2: ГОДОВОЙ ГРАФИК -->
+
+        <div id="scheduleTab" data-tab-content class="hidden">
+
+            <section class="section-card">
+
+                <h2>Построение годового графика отпусков</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="scheduleDepartment">
+                            Подразделение
+                        </label>
+
+                        <input type="text"
+                               id="scheduleDepartment"
+                               placeholder="Например, IT"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduleYear">Год графика</label>
+
+                        <input type="number"
+                               id="scheduleYear"
+                               min="2000"
+                               max="9998"
+                               value="2027"
+                               required>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="section-card">
+
+                <h2>Сотрудники для планирования</h2>
+
+                <p>
+                    Добавьте сотрудников и укажите желаемые месяцы,
+                    количество дней отпуска и приоритет.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="scheduleEmployeeSelect">
+                            Сотрудник
+                        </label>
+
+                        <select id="scheduleEmployeeSelect">
+                            <option value="">Выберите сотрудника</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduleVacationDays">
+                            Количество дней отпуска
+                        </label>
+
+                        <input type="number"
+                               id="scheduleVacationDays"
+                               min="1"
+                               max="365"
+                               value="14">
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button type="button"
+                            class="primary-button"
+                            onclick="addScheduleEmployee()">
+                        Добавить сотрудника
+                    </button>
+                </div>
+
+                <div id="scheduleEmployeesList"></div>
+
+                <div class="actions">
+                    <button type="button"
+                            class="primary-button"
+                            onclick="buildSchedule()">
+                        Построить график отпусков
+                    </button>
+                </div>
+
+                <div id="scheduleMessage" class="message"></div>
+
+            </section>
+
+            <section class="section-card schedule-result"
+                     id="scheduleResult"
+                     style="display: none;">
+
+                <h2>Результат планирования</h2>
+
+                <div class="statistics">
+
+                    <div class="stat-card">
+                        <span>Индекс удовлетворённости</span>
+                        <strong id="satisfactionIndex">0%</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Разрешено конфликтов</span>
+                        <strong id="conflictsResolved">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Сотрудников в графике</span>
+                        <strong id="scheduleCount">0</strong>
+                    </div>
+
+                </div>
+
+                <h3>Сформированный график</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Сотрудник</th>
+                                <th>Начало отпуска</th>
+                                <th>Окончание отпуска</th>
+                                <th>Дней</th>
+                                <th>Желаемый месяц</th>
+                                <th>Пожелание выполнено</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="scheduleTableBody"></tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 30px;">
+                    Загрузка по месяцам
+                </h3>
+
+                <div id="monthlyLoad"></div>
+
+            </section>
+
+        </div>
+
+        <!-- ВКЛАДКА 3: ОСТАТОК И РЕЗЕРВ -->
+
+        <div id="balanceTab" data-tab-content class="hidden">
+
+            <section class="section-card">
+
+                <h2>Расчёт остатка дней отпуска</h2>
+
+                <p class="info-text">
+                    Укажите сотрудника, дату приёма на работу,
+                    дату расчёта и количество уже использованных дней отпуска.
+                </p>
+
+                <form id="balanceForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="balanceEmployeeSelect">
+                                Сотрудник
+                            </label>
+
+                            <select id="balanceEmployeeSelect" required>
+                                <option value="">
+                                    Выберите сотрудника
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hireDate">
+                                Дата приёма на работу
+                            </label>
+
+                            <input type="date"
+                                   id="hireDate"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calculationDate">
+                                Дата расчёта
+                            </label>
+
+                            <input type="date"
+                                   id="calculationDate"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usedVacationDays">
+                                Использовано дней отпуска
+                            </label>
+
+                            <input type="number"
+                                   id="usedVacationDays"
+                                   min="0"
+                                   step="0.01"
+                                   value="0"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="primary-button">
+                            Рассчитать остаток отпуска
+                        </button>
+                    </div>
+
+                    <div id="balanceMessage" class="message"></div>
+
+                </form>
+
+                <div id="balanceResult" class="result-box hidden">
+
+                    <h3>Результат расчёта отпуска</h3>
+
+                    <div class="result-grid">
+
+                        <div class="result-item">
+                            <span>Сотрудник ID</span>
+                            <strong id="balanceEmployeeId">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Полных месяцев работы</span>
+                            <strong id="fullMonthsWorked">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Накоплено дней отпуска</span>
+                            <strong id="accruedVacationDays">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Использовано дней</span>
+                            <strong id="resultUsedVacationDays">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Осталось дней отпуска</span>
+                            <strong id="remainingVacationDays">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Дата расчёта</span>
+                            <strong id="resultCalculationDate">-</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="section-card">
+
+                <h2>Расчёт денежного резерва</h2>
+
+                <p class="info-text">
+                    Для расчёта резерва сначала выполните расчёт остатка отпуска.
+                    Количество оставшихся дней будет заполнено автоматически.
+                    Средний дневной заработок указывается вручную.
+                </p>
+
+                <form id="reserveForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="reserveEmployeeId">
+                                ID сотрудника
+                            </label>
+
+                            <input type="number"
+                                   id="reserveEmployeeId"
+                                   min="1"
+                                   readonly
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reserveRemainingDays">
+                                Оставшиеся дни отпуска
+                            </label>
+
+                            <input type="number"
+                                   id="reserveRemainingDays"
+                                   min="0"
+                                   step="0.01"
+                                   readonly
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="averageDailyEarnings">
+                                Средний дневной заработок
+                            </label>
+
+                            <input type="number"
+                                   id="averageDailyEarnings"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Например, 2500"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="primary-button">
+                            Рассчитать денежный резерв
+                        </button>
+                    </div>
+
+                    <div id="reserveMessage" class="message"></div>
+
+                </form>
+
+                <div id="reserveResult" class="result-box hidden">
+
+                    <h3>Результат расчёта резерва</h3>
+
+                    <div class="result-grid">
+
+                        <div class="result-item">
+                            <span>ID сотрудника</span>
+                            <strong id="reserveResultEmployeeId">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Оставшиеся дни</span>
+                            <strong id="reserveResultDays">-</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Средний дневной заработок</span>
+                            <strong id="reserveResultEarnings">-</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="reserve-total">
+                        <span>Денежный резерв на оплату отпуска</span>
+                        <strong id="vacationReserve">0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const API_URL = "/api/Integration";
+
+        let employees = [];
+        let scheduleEmployees = [];
+
+        let lastBalanceResult = null;
+
+        const monthNames = [
+            "",
+            "Январь",
+            "Февраль",
+            "Март",
+            "Апрель",
+            "Май",
+            "Июнь",
+            "Июль",
+            "Август",
+            "Сентябрь",
+            "Октябрь",
+            "Ноябрь",
+            "Декабрь"
+        ];
+
+        // ==========================================
+        // ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+        // ==========================================
+
+        document.querySelectorAll(".tab-button").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const tabId = button.dataset.tab;
+
+                document.querySelectorAll(".tab-button").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                document.querySelectorAll("[data-tab-content]").forEach(section => {
+                    section.classList.add("hidden");
+                });
+
+                document.getElementById(tabId).classList.remove("hidden");
+
+            });
+
+        });
+
+
+        // ==========================================
+        // ЗАГРУЗКА СОТРУДНИКОВ
+        // ==========================================
+
+        async function loadEmployees() {
+
+            try {
+
+                const response = await fetch(`${API_URL}/employees`);
+
+                if (!response.ok) {
+                    throw new Error("Не удалось загрузить сотрудников.");
+                }
+
+                employees = await response.json();
+
+                fillEmployeeSelects();
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                document.getElementById("employeeSelect").innerHTML =
+                    `<option value="">Ошибка загрузки сотрудников</option>`;
+
+                document.getElementById("scheduleEmployeeSelect").innerHTML =
+                    `<option value="">Ошибка загрузки сотрудников</option>`;
+
+                document.getElementById("balanceEmployeeSelect").innerHTML =
+                    `<option value="">Ошибка загрузки сотрудников</option>`;
+
+            }
+
+        }
+
+
+        function fillEmployeeSelects() {
+
+            const vacationSelect =
+                document.getElementById("employeeSelect");
+
+            const scheduleSelect =
+                document.getElementById("scheduleEmployeeSelect");
+
+            const balanceSelect =
+                document.getElementById("balanceEmployeeSelect");
+
+            vacationSelect.innerHTML =
+                `<option value="">Выберите сотрудника</option>`;
+
+            scheduleSelect.innerHTML =
+                `<option value="">Выберите сотрудника</option>`;
+
+            balanceSelect.innerHTML =
+                `<option value="">Выберите сотрудника</option>`;
+
+            employees.forEach(employee => {
+
+                const text =
+                    `${employee.fullName} (ID: ${employee.id})`;
+
+                [vacationSelect, scheduleSelect, balanceSelect].forEach(select => {
+
+                    const option = document.createElement("option");
+
+                    option.value = employee.id;
+                    option.textContent = text;
+
+                    select.appendChild(option);
+
+                });
+
+            });
+
+        }
+
+
+        // ==========================================
+        // АВТОЗАПОЛНЕНИЕ СТАЖА
+        // ==========================================
+
+        document.getElementById("employeeSelect")
+            .addEventListener("change", function () {
+
+                const employeeId = Number(this.value);
+
+                const employee = employees.find(
+                    item => item.id === employeeId
+                );
+
+                document.getElementById("experienceMonths").value =
+                    employee ? employee.experienceMonths : 0;
+
+            });
+
+
+        // ==========================================
+        // СОЗДАНИЕ ЗАЯВКИ НА ОТПУСК
+        // ==========================================
+
+        document.getElementById("vacationForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const employeeId =
+                    Number(document.getElementById("employeeSelect").value);
+
+                const employee = employees.find(
+                    item => item.id === employeeId
+                );
+
+                if (!employee) {
+
+                    showMessage(
+                        "vacationMessage",
+                        "Выберите сотрудника.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                const vacation = {
+
+                    employeeId: employeeId,
+
+                    department:
+                        document.getElementById("department").value.trim(),
+
+                    experienceMonths:
+                        Number(document.getElementById("experienceMonths").value),
+
+                    desiredMonth:
+                        Number(document.getElementById("desiredMonth").value),
+
+                    vacationDays:
+                        Number(document.getElementById("vacationDays").value),
+
+                    priority:
+                        Number(document.getElementById("priority").value)
+
+                };
+
+                try {
+
+                    const response = await fetch(
+                        `${API_URL}/vacations`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify(vacation)
+                        }
+                    );
+
+                    if (!response.ok) {
+
+                        const errorText = await response.text();
+
+                        throw new Error(errorText || "Ошибка создания заявки.");
+
+                    }
+
+                    showMessage(
+                        "vacationMessage",
+                        "Заявка успешно создана.",
+                        true
+                    );
+
+                    this.reset();
+
+                    document.getElementById("experienceMonths").value = 0;
+                    document.getElementById("vacationDays").value = 14;
+                    document.getElementById("priority").value = 2;
+
+                    await loadVacations();
+
+                }
+                catch (error) {
+
+                    showMessage(
+                        "vacationMessage",
+                        error.message,
+                        false
+                    );
+
+                }
+
+            });
+
+
+        // ==========================================
+        // ЗАГРУЗКА ЗАЯВОК
+        // ==========================================
+
+        async function loadVacations() {
+
+            const tbody =
+                document.getElementById("vacationsTableBody");
+
+            try {
+
+                const response = await fetch(`${API_URL}/vacations`);
+
+                if (!response.ok) {
+                    throw new Error("Ошибка загрузки заявок.");
+                }
+
+                const vacations = await response.json();
+
+                tbody.innerHTML = "";
+
+                if (!vacations || vacations.length === 0) {
+
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                Заявок пока нет.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+
+                }
+
+                vacations.forEach(vacation => {
+
+                    const employee = employees.find(
+                        item => item.id === vacation.employeeId
+                    );
+
+                    const employeeName = employee
+                        ? employee.fullName
+                        : `Сотрудник ${vacation.employeeId}`;
+
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        vacation.id,
+                        employeeName,
+                        vacation.department,
+                        vacation.experienceMonths,
+                        monthNames[vacation.desiredMonth] || "-",
+                        vacation.vacationDays,
+                        vacation.priority,
+                        vacation.status
+                    ];
+
+                    values.forEach((value, index) => {
+
+                        const cell = document.createElement("td");
+
+                        if (index === 7) {
+
+                            const status = document.createElement("span");
+
+                            status.className = "status";
+                            status.textContent = value || "Pending";
+
+                            cell.appendChild(status);
+
+                        }
+                        else {
+
+                            cell.textContent = value ?? "-";
+
+                        }
+
+                        row.appendChild(cell);
+
+                    });
+
+                    tbody.appendChild(row);
+
+                });
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            Не удалось загрузить заявки.
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // ДОБАВЛЕНИЕ СОТРУДНИКА В ГРАФИК
+        // ==========================================
+
+        function addScheduleEmployee() {
+
+            const employeeId =
+                Number(document.getElementById("scheduleEmployeeSelect").value);
+
+            const vacationDays =
+                Number(document.getElementById("scheduleVacationDays").value);
+
+            const employee = employees.find(
+                item => item.id === employeeId
+            );
+
+            if (!employee) {
+
+                showMessage(
+                    "scheduleMessage",
+                    "Выберите сотрудника.",
+                    false
+                );
+
+                return;
+
+            }
+
+            if (scheduleEmployees.some(
+                item => item.employeeId === employeeId
+            )) {
+
+                showMessage(
+                    "scheduleMessage",
+                    "Этот сотрудник уже добавлен в график.",
+                    false
+                );
+
+                return;
+
+            }
+
+            if (vacationDays < 1 || vacationDays > 365) {
+
+                showMessage(
+                    "scheduleMessage",
+                    "Количество дней должно быть от 1 до 365.",
+                    false
+                );
+
+                return;
+
+            }
+
+            scheduleEmployees.push({
+
+                employeeId: employee.id,
+                fullName: employee.fullName,
+                experienceMonths: employee.experienceMonths,
+                vacationDays: vacationDays,
+                desiredMonths: [7],
+                priority: 2
+
+            });
+
+            renderScheduleEmployees();
+
+            showMessage(
+                "scheduleMessage",
+                "Сотрудник добавлен в список планирования.",
+                true
+            );
+
+        }
+
+
+        // ==========================================
+        // ОТОБРАЖЕНИЕ СОТРУДНИКОВ ДЛЯ ГРАФИКА
+        // ==========================================
+
+        function renderScheduleEmployees() {
+
+            const container =
+                document.getElementById("scheduleEmployeesList");
+
+            container.innerHTML = "";
+
+            scheduleEmployees.forEach((employee, index) => {
+
+                const card = document.createElement("div");
+
+                card.className = "schedule-employee";
+
+                const employeeGroup = document.createElement("div");
+                employeeGroup.className = "form-group";
+
+                const employeeLabel = document.createElement("label");
+                employeeLabel.textContent = "Сотрудник";
+
+                const employeeName = document.createElement("input");
+                employeeName.type = "text";
+                employeeName.value =
+                    `${employee.fullName} (ID: ${employee.employeeId})`;
+                employeeName.disabled = true;
+
+                employeeGroup.appendChild(employeeLabel);
+                employeeGroup.appendChild(employeeName);
+
+
+                const monthsGroup = document.createElement("div");
+                monthsGroup.className = "form-group";
+
+                const monthsLabel = document.createElement("label");
+                monthsLabel.textContent = "Желаемые месяцы";
+
+                const monthsSelect = document.createElement("select");
+                monthsSelect.multiple = true;
+                monthsSelect.size = 3;
+
+                for (let month = 1; month <= 12; month++) {
+
+                    const option = document.createElement("option");
+
+                    option.value = month;
+                    option.textContent = monthNames[month];
+
+                    if (employee.desiredMonths.includes(month)) {
+                        option.selected = true;
+                    }
+
+                    monthsSelect.appendChild(option);
+
+                }
+
+                monthsSelect.addEventListener("change", function () {
+
+                    employee.desiredMonths =
+                        Array.from(this.selectedOptions)
+                            .map(option => Number(option.value));
+
+                });
+
+                monthsGroup.appendChild(monthsLabel);
+                monthsGroup.appendChild(monthsSelect);
+
+
+                const daysGroup = document.createElement("div");
+                daysGroup.className = "form-group";
+
+                const daysLabel = document.createElement("label");
+                daysLabel.textContent = "Дней отпуска";
+
+                const daysInput = document.createElement("input");
+                daysInput.type = "number";
+                daysInput.min = "1";
+                daysInput.max = "365";
+                daysInput.value = employee.vacationDays;
+
+                daysInput.addEventListener("change", function () {
+                    employee.vacationDays = Number(this.value);
+                });
+
+                daysGroup.appendChild(daysLabel);
+                daysGroup.appendChild(daysInput);
+
+
+                const priorityGroup = document.createElement("div");
+                priorityGroup.className = "form-group";
+
+                const priorityLabel = document.createElement("label");
+                priorityLabel.textContent = "Приоритет";
+
+                const prioritySelect = document.createElement("select");
+
+                [
+                    { value: 1, text: "Высокий" },
+                    { value: 2, text: "Средний" },
+                    { value: 3, text: "Обычный" }
+                ].forEach(item => {
+
+                    const option = document.createElement("option");
+
+                    option.value = item.value;
+                    option.textContent = item.text;
+
+                    if (employee.priority === item.value) {
+                        option.selected = true;
+                    }
+
+                    prioritySelect.appendChild(option);
+
+                });
+
+                prioritySelect.addEventListener("change", function () {
+                    employee.priority = Number(this.value);
+                });
+
+                priorityGroup.appendChild(priorityLabel);
+                priorityGroup.appendChild(prioritySelect);
+
+
+                const removeGroup = document.createElement("div");
+
+                const removeButton = document.createElement("button");
+
+                removeButton.type = "button";
+                removeButton.className = "danger-button";
+                removeButton.textContent = "Удалить";
+
+                removeButton.addEventListener("click", () => {
+
+                    scheduleEmployees.splice(index, 1);
+
+                    renderScheduleEmployees();
+
+                });
+
+                removeGroup.appendChild(removeButton);
+
+                card.appendChild(employeeGroup);
+                card.appendChild(monthsGroup);
+                card.appendChild(daysGroup);
+                card.appendChild(priorityGroup);
+                card.appendChild(removeGroup);
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // ПОСТРОЕНИЕ ГРАФИКА ОТПУСКОВ
+        // ==========================================
+
+        async function buildSchedule() {
+
+            const department =
+                document.getElementById("scheduleDepartment").value.trim();
+
+            const year =
+                Number(document.getElementById("scheduleYear").value);
+
+            if (!department) {
+
+                showMessage(
+                    "scheduleMessage",
+                    "Укажите подразделение.",
+                    false
+                );
+
+                return;
+
+            }
+
+            if (year < 2000 || year > 9998) {
+
+                showMessage(
+                    "scheduleMessage",
+                    "Укажите корректный год.",
+                    false
+                );
+
+                return;
+
+            }
+
+            if (scheduleEmployees.length === 0) {
+
+                showMessage(
+                    "scheduleMessage",
+                    "Добавьте хотя бы одного сотрудника.",
+                    false
+                );
+
+                return;
+
+            }
+
+            for (const employee of scheduleEmployees) {
+
+                if (
+                    employee.vacationDays < 1 ||
+                    employee.vacationDays > 365
+                ) {
+
+                    showMessage(
+                        "scheduleMessage",
+                        `Проверьте количество дней отпуска сотрудника ${employee.fullName}.`,
+                        false
+                    );
+
+                    return;
+
+                }
+
+                if (employee.desiredMonths.length === 0) {
+
+                    showMessage(
+                        "scheduleMessage",
+                        `Выберите желаемый месяц для сотрудника ${employee.fullName}.`,
+                        false
+                    );
+
+                    return;
+
+                }
+
+            }
+
+            const request = {
+
+                department: department,
+                year: year,
+
+                employees: scheduleEmployees.map(employee => ({
+
+                    employeeId: employee.employeeId,
+                    experienceMonths: employee.experienceMonths,
+                    desiredMonths: employee.desiredMonths,
+                    priority: employee.priority,
+                    vacationDays: employee.vacationDays
+
+                }))
+
+            };
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/vacations/schedule`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(request)
+                    }
+                );
+
+                if (!response.ok) {
+
+                    const errorText = await response.text();
+
+                    throw new Error(
+                        errorText || "Не удалось построить график."
+                    );
+
+                }
+
+                const result = await response.json();
+
+                displayScheduleResult(result);
+
+                showMessage(
+                    "scheduleMessage",
+                    "Годовой график успешно построен.",
+                    true
+                );
+
+            }
+            catch (error) {
+
+                showMessage(
+                    "scheduleMessage",
+                    error.message,
+                    false
+                );
+
+            }
+
+        }
+
+
+        // ==========================================
+        // ОТОБРАЖЕНИЕ РЕЗУЛЬТАТА ГРАФИКА
+        // ==========================================
+
+        function displayScheduleResult(result) {
+
+            const resultSection =
+                document.getElementById("scheduleResult");
+
+            resultSection.style.display = "block";
+
+            document.getElementById("satisfactionIndex").textContent =
+                `${Number(result.satisfactionIndex).toFixed(1)}%`;
+
+            document.getElementById("conflictsResolved").textContent =
+                result.conflictsResolved;
+
+            document.getElementById("scheduleCount").textContent =
+                result.schedule.length;
+
+            const tbody =
+                document.getElementById("scheduleTableBody");
+
+            tbody.innerHTML = "";
+
+            result.schedule.forEach(item => {
+
+                const employee = employees.find(
+                    employee => employee.id === item.employeeId
+                );
+
+                const row = document.createElement("tr");
+
+                const values = [
+
+                    employee
+                        ? employee.fullName
+                        : `Сотрудник ${item.employeeId}`,
+
+                    new Date(item.startDate).toLocaleDateString("ru-RU"),
+
+                    new Date(item.endDate).toLocaleDateString("ru-RU"),
+
+                    item.vacationDays,
+
+                    monthNames[item.desiredMonth] || "-",
+
+                    item.wishSatisfied ? "Да" : "Нет"
+
+                ];
+
+                values.forEach(value => {
+
+                    const cell = document.createElement("td");
+
+                    cell.textContent = value;
+
+                    row.appendChild(cell);
+
+                });
+
+                tbody.appendChild(row);
+
+            });
+
+            renderMonthlyLoad(result.loadByMonth);
+
+        }
+
+
+        // ==========================================
+        // ОТОБРАЖЕНИЕ ЗАГРУЗКИ ПО МЕСЯЦАМ
+        // ==========================================
+
+        function renderMonthlyLoad(loadByMonth) {
+
+            const container =
+                document.getElementById("monthlyLoad");
+
+            container.innerHTML = "";
+
+            for (let month = 1; month <= 12; month++) {
+
+                const value =
+                    Number(loadByMonth[month] ?? loadByMonth[String(month)] ?? 0);
+
+                const item = document.createElement("div");
+                item.className = "load-item";
+
+                const header = document.createElement("div");
+                header.className = "load-header";
+
+                const name = document.createElement("span");
+                name.textContent = monthNames[month];
+
+                const percentage = document.createElement("strong");
+                percentage.textContent = `${value}%`;
+
+                header.appendChild(name);
+                header.appendChild(percentage);
+
+                const progress = document.createElement("div");
+                progress.className = "progress";
+
+                const bar = document.createElement("div");
+                bar.className = "progress-bar";
+
+                bar.style.width =
+                    `${Math.max(0, Math.min(value, 100))}%`;
+
+                progress.appendChild(bar);
+
+                item.appendChild(header);
+                item.appendChild(progress);
+
+                container.appendChild(item);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // РАСЧЁТ ОСТАТКА ДНЕЙ ОТПУСКА
+        // ==========================================
+
+        document.getElementById("balanceForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const employeeId =
+                    Number(document.getElementById("balanceEmployeeSelect").value);
+
+                const hireDate =
+                    document.getElementById("hireDate").value;
+
+                const calculationDate =
+                    document.getElementById("calculationDate").value;
+
+                const usedVacationDays =
+                    Number(document.getElementById("usedVacationDays").value);
+
+                if (!employeeId) {
+
+                    showMessage(
+                        "balanceMessage",
+                        "Выберите сотрудника.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                if (!hireDate || !calculationDate) {
+
+                    showMessage(
+                        "balanceMessage",
+                        "Заполните обе даты.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                if (hireDate > calculationDate) {
+
+                    showMessage(
+                        "balanceMessage",
+                        "Дата приёма на работу не может быть позже даты расчёта.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                if (usedVacationDays < 0) {
+
+                    showMessage(
+                        "balanceMessage",
+                        "Количество использованных дней не может быть отрицательным.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                const request = {
+
+                    employeeId: employeeId,
+
+                    hireDate: `${hireDate}T00:00:00`,
+
+                    calculationDate: `${calculationDate}T00:00:00`,
+
+                    usedVacationDays: usedVacationDays
+
+                };
+
+                try {
+
+                    const response = await fetch(
+                        `${API_URL}/vacations/balance`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify(request)
+                        }
+                    );
+
+                    if (!response.ok) {
+
+                        const errorText = await response.text();
+
+                        throw new Error(
+                            errorText || "Ошибка расчёта остатка отпуска."
+                        );
+
+                    }
+
+                    const result = await response.json();
+
+                    lastBalanceResult = result;
+
+                    document.getElementById("balanceEmployeeId").textContent =
+                        result.employeeId;
+
+                    document.getElementById("fullMonthsWorked").textContent =
+                        result.fullMonthsWorked;
+
+                    document.getElementById("accruedVacationDays").textContent =
+                        formatNumber(result.accruedVacationDays);
+
+                    document.getElementById("resultUsedVacationDays").textContent =
+                        formatNumber(result.usedVacationDays);
+
+                    document.getElementById("remainingVacationDays").textContent =
+                        formatNumber(result.remainingVacationDays);
+
+                    document.getElementById("resultCalculationDate").textContent =
+                        new Date(result.calculationDate).toLocaleDateString("ru-RU");
+
+                    document.getElementById("balanceResult")
+                        .classList.remove("hidden");
+
+                    // Передаём данные расчёта в форму денежного резерва
+
+                    document.getElementById("reserveEmployeeId").value =
+                        result.employeeId;
+
+                    document.getElementById("reserveRemainingDays").value =
+                        result.remainingVacationDays;
+
+                    document.getElementById("reserveResult")
+                        .classList.add("hidden");
+
+                    showMessage(
+                        "balanceMessage",
+                        "Остаток дней отпуска успешно рассчитан. Данные переданы в расчёт резерва.",
+                        true
+                    );
+
+                }
+                catch (error) {
+
+                    showMessage(
+                        "balanceMessage",
+                        error.message,
+                        false
+                    );
+
+                }
+
+            });
+
+
+        // ==========================================
+        // РАСЧЁТ ДЕНЕЖНОГО РЕЗЕРВА
+        // ==========================================
+
+        document.getElementById("reserveForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const employeeId =
+                    Number(document.getElementById("reserveEmployeeId").value);
+
+                const remainingVacationDays =
+                    Number(document.getElementById("reserveRemainingDays").value);
+
+                const averageDailyEarnings =
+                    Number(document.getElementById("averageDailyEarnings").value);
+
+                if (!lastBalanceResult || !employeeId) {
+
+                    showMessage(
+                        "reserveMessage",
+                        "Сначала выполните расчёт остатка дней отпуска.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                if (remainingVacationDays < 0) {
+
+                    showMessage(
+                        "reserveMessage",
+                        "Количество оставшихся дней не может быть отрицательным.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                if (
+                    !Number.isFinite(averageDailyEarnings) ||
+                    averageDailyEarnings < 0
+                ) {
+
+                    showMessage(
+                        "reserveMessage",
+                        "Введите корректный средний дневной заработок.",
+                        false
+                    );
+
+                    return;
+
+                }
+
+                const request = {
+
+                    employeeId: employeeId,
+
+                    remainingVacationDays: remainingVacationDays,
+
+                    averageDailyEarnings: averageDailyEarnings
+
+                };
+
+                try {
+
+                    const response = await fetch(
+                        `${API_URL}/vacations/reserve`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify(request)
+                        }
+                    );
+
+                    if (!response.ok) {
+
+                        const errorText = await response.text();
+
+                        throw new Error(
+                            errorText || "Ошибка расчёта денежного резерва."
+                        );
+
+                    }
+
+                    const result = await response.json();
+
+                    document.getElementById("reserveResultEmployeeId").textContent =
+                        result.employeeId;
+
+                    document.getElementById("reserveResultDays").textContent =
+                        formatNumber(result.remainingVacationDays);
+
+                    document.getElementById("reserveResultEarnings").textContent =
+                        formatMoney(result.averageDailyEarnings);
+
+                    document.getElementById("vacationReserve").textContent =
+                        formatMoney(result.vacationReserve);
+
+                    document.getElementById("reserveResult")
+                        .classList.remove("hidden");
+
+                    showMessage(
+                        "reserveMessage",
+                        "Денежный резерв успешно рассчитан.",
+                        true
+                    );
+
+                }
+                catch (error) {
+
+                    showMessage(
+                        "reserveMessage",
+                        error.message,
+                        false
+                    );
+
+                }
+
+            });
+
+
+        // ==========================================
+        // ФОРМАТИРОВАНИЕ ЧИСЕЛ
+        // ==========================================
+
+        function formatNumber(value) {
+
+            return Number(value).toLocaleString("ru-RU", {
+                maximumFractionDigits: 2
+            });
+
+        }
+
+
+        function formatMoney(value) {
+
+            return Number(value).toLocaleString("ru-RU", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        }
+
+
+        // ==========================================
+        // ВЫВОД СООБЩЕНИЙ
+        // ==========================================
+
+        function showMessage(elementId, message, success) {
+
+            const element =
+                document.getElementById(elementId);
+
+            element.textContent = message;
+
+            element.className =
+                success ? "message success" : "message error";
+
+        }
+
+
+        // ==========================================
+        // НАЧАЛЬНАЯ ЗАГРУЗКА
+        // ==========================================
+
+        async function initializePage() {
+
+            await loadEmployees();
+
+            await loadVacations();
+
+            // По умолчанию дата расчёта — сегодняшняя дата браузера.
+
+            const today = new Date();
+
+            const localDate = [
+                today.getFullYear(),
+                String(today.getMonth() + 1).padStart(2, "0"),
+                String(today.getDate()).padStart(2, "0")
+            ].join("-");
+
+            document.getElementById("calculationDate").value =
+                localDate;
+
+        }
+
+        initializePage();
+
+    </script>
+
+</body>
+</html>
