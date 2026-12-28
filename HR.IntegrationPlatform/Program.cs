@@ -8,7 +8,22 @@ using HR.IntegrationPlatform.Services.Employees;
 using HR.IntegrationPlatform.Services.Payroll;
 using HR.IntegrationPlatform.Services.Vacations;
 
-var builder = WebApplication.CreateBuilder(args);
+// Определение корневой папки проекта
+var projectDirectory = Path.Combine(
+    Directory.GetCurrentDirectory(),
+    "HR.IntegrationPlatform");
+
+var contentRoot = Directory.Exists(projectDirectory)
+    ? projectDirectory
+    : Directory.GetCurrentDirectory();
+
+// Создание приложения с правильной корневой папкой
+var builder = WebApplication.CreateBuilder(
+    new WebApplicationOptions
+    {
+        Args = args,
+        ContentRootPath = contentRoot
+    });
 
 // Диагностика загрузки конфигурации
 Console.WriteLine("ContentRoot: " + builder.Environment.ContentRootPath);
