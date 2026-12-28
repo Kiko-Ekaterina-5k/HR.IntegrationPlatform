@@ -37,12 +37,9 @@ builder.Services.AddScoped<IVacationService, VacationService>();
 
 var app = builder.Build();
 
-// Swagger
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Swagger доступен в Development и Production
+app.UseSwagger();
+app.UseSwaggerUI();
 
 // Подключение HTML, CSS и JavaScript
 app.UseDefaultFiles();
