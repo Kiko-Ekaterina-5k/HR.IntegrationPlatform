@@ -10,6 +10,10 @@ using HR.IntegrationPlatform.Services.Vacations;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Диагностика загрузки конфигурации
+Console.WriteLine("ContentRoot: " + builder.Environment.ContentRootPath);
+Console.WriteLine("AppSettings: " + builder.Configuration["ServiceEndpoints:ServiceAApi"]);
+
 // Регистрация контроллеров
 builder.Services.AddControllers();
 
@@ -37,7 +41,7 @@ builder.Services.AddScoped<IVacationService, VacationService>();
 
 var app = builder.Build();
 
-// Swagger доступен в Development и Production
+// Swagger доступен в Production и Development
 app.UseSwagger();
 app.UseSwaggerUI();
 
