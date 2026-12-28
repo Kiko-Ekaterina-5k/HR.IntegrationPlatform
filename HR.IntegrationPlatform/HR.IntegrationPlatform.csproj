@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Configuration\Employees\" />
+    <Folder Include="Configuration\Vacations\" />
+    <Folder Include="Configuration\Payroll\" />
+    <Folder Include="Models\Employees\" />
+    <Folder Include="Models\Vacations\" />
+    <Folder Include="Models\Payroll\" />
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
+</Project>

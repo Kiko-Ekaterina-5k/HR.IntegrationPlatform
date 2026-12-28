@@ -1,0 +1,771 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчёт заработной платы</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .payroll-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .employee-select {
+            display: flex;
+            gap: 15px;
+            align-items: end;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+            .employee-select .form-group {
+                flex: 1;
+                min-width: 220px;
+            }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 7px;
+                font-weight: 600;
+                color: #555;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 11px 12px;
+                border: 1px solid #d5dce5;
+                border-radius: 7px;
+                font-size: 15px;
+                box-sizing: border-box;
+            }
+
+        .payroll-tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 13px 25px;
+            border: 2px solid transparent;
+            border-radius: 13px;
+            background: transparent;
+            color: #65717e;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .tab-button:hover {
+                background: #edf2fa;
+            }
+
+            /* Активная вкладка: синий фон и белый текст */
+            .tab-button.active {
+                background-color: #4169b2;
+                color: #ffffff;
+                border: 2px solid #111111;
+            }
+
+                .tab-button.active:hover {
+                    background-color: #355a9e;
+                    color: #ffffff;
+                }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .payroll-form {
+            max-width: 650px;
+        }
+
+        .calculate-button,
+        .history-refresh {
+            padding: 12px 24px;
+            background: #4169b2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .calculate-button:hover,
+            .history-refresh:hover {
+                background: #355a9e;
+            }
+
+        .result-card {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 12px;
+            background: #f3f6fb;
+            border: 1px solid #dce5f2;
+        }
+
+            .result-card h3 {
+                margin-top: 0;
+                color: #334d73;
+            }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #dce3ed;
+        }
+
+            .result-row:last-child {
+                border-bottom: none;
+            }
+
+            .result-row strong {
+                text-align: right;
+            }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+            .history-header h2 {
+                margin: 0;
+            }
+
+        .history-info {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .history-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+            background: white;
+        }
+
+            .history-table th,
+            .history-table td {
+                padding: 13px 12px;
+                text-align: left;
+                border-bottom: 1px solid #e5e7eb;
+                white-space: nowrap;
+            }
+
+            .history-table th {
+                background: #f1f4f8;
+                color: #4b5563;
+                font-weight: 600;
+            }
+
+            .history-table tbody tr:hover {
+                background: #f8faff;
+            }
+
+        .history-empty {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            background: #f8f9fb;
+            border-radius: 8px;
+        }
+
+        .history-error {
+            color: #b42318;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .payroll-container {
+                padding: 12px;
+            }
+
+            .tab-button {
+                font-size: 15px;
+                padding: 11px 15px;
+            }
+
+            .result-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+                .result-row strong {
+                    text-align: left;
+                }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="payroll-container">
+
+        <h1>Расчёт заработной платы</h1>
+        <p>Рассчитайте заработную плату сотрудника и просмотрите историю начислений.</p>
+
+        <!-- Выбор сотрудника -->
+        <div class="employee-select">
+
+            <div class="form-group">
+                <label for="employee">Сотрудник</label>
+                <select id="employee">
+                    <option value="">Загрузка сотрудников...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="employeeId">ID сотрудника</label>
+                <input type="number" id="employeeId" readonly>
+            </div>
+
+        </div>
+
+        <!-- Вкладки -->
+        <div class="payroll-tabs">
+            <button class="tab-button active"
+                    type="button"
+                    data-tab="calculationTab">
+                Расчёт зарплаты
+            </button>
+
+            <button class="tab-button"
+                    type="button"
+                    data-tab="historyTab">
+                История начислений
+            </button>
+        </div>
+
+        <!-- Вкладка расчёта -->
+        <section id="calculationTab" class="tab-content active">
+
+            <h2>Расчёт заработной платы</h2>
+
+            <form id="salaryForm" class="payroll-form">
+
+                <div class="form-group">
+                    <label for="month">Месяц расчёта</label>
+                    <input type="month" id="month" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="baseSalary">Оклад, ₽</label>
+                    <input type="number"
+                           id="baseSalary"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kpiScore">Коэффициент KPI</label>
+                    <input type="number"
+                           id="kpiScore"
+                           min="0"
+                           step="0.01"
+                           value="0.9"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experienceCoef">Коэффициент стажа</label>
+                    <input type="number"
+                           id="experienceCoef"
+                           min="0"
+                           step="0.01"
+                           value="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="departmentCoef">Коэффициент подразделения</label>
+                    <input type="number"
+                           id="departmentCoef"
+                           min="0"
+                           step="0.01"
+                           value="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="children">Количество детей</label>
+                    <input type="number"
+                           id="children"
+                           min="0"
+                           step="1"
+                           value="0"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cumulativeIncome">Накопленный доход, ₽</label>
+                    <input type="number"
+                           id="cumulativeIncome"
+                           min="0"
+                           step="0.01"
+                           value="0"
+                           readonly>
+                </div>
+
+                <button type="submit" class="calculate-button">
+                    Рассчитать зарплату
+                </button>
+
+            </form>
+
+            <!-- Результат -->
+            <div id="resultCard" class="result-card">
+
+                <h3>Результат расчёта</h3>
+
+                <div class="result-row">
+                    <span>Премия:</span>
+                    <strong id="resultBonus">0 ₽</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Начислено:</span>
+                    <strong id="resultGross">0 ₽</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>НДФЛ:</span>
+                    <strong id="resultNdfl">0 ₽</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>К выплате:</span>
+                    <strong id="resultNet">0 ₽</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Накопленный доход:</span>
+                    <strong id="resultCumulative">0 ₽</strong>
+                </div>
+
+                <p id="resultReason"></p>
+
+            </div>
+
+            <div id="calculationError" class="history-error"></div>
+
+        </section>
+
+        <!-- Вкладка истории -->
+        <section id="historyTab" class="tab-content">
+
+            <div class="history-header">
+                <h2>История начислений</h2>
+
+                <button type="button"
+                        id="refreshHistory"
+                        class="history-refresh">
+                    Обновить историю
+                </button>
+            </div>
+
+            <p class="history-info" id="historyInfo">
+                История начислений выбранного сотрудника.
+            </p>
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Месяц</th>
+                            <th>Премия</th>
+                            <th>Начислено</th>
+                            <th>НДФЛ</th>
+                            <th>К выплате</th>
+                            <th>Накопленный доход</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div id="historyEmpty" class="history-empty">
+                Выберите сотрудника, чтобы посмотреть историю начислений.
+            </div>
+
+            <div id="historyError" class="history-error"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const API_URL = "/api/Integration";
+
+        const employeeSelect = document.getElementById("employee");
+        const employeeIdInput = document.getElementById("employeeId");
+        const monthInput = document.getElementById("month");
+        const cumulativeInput = document.getElementById("cumulativeIncome");
+
+        const salaryForm = document.getElementById("salaryForm");
+
+        const resultCard = document.getElementById("resultCard");
+        const calculationError = document.getElementById("calculationError");
+
+        const historyTableBody = document.getElementById("historyTableBody");
+        const historyEmpty = document.getElementById("historyEmpty");
+        const historyError = document.getElementById("historyError");
+        const historyInfo = document.getElementById("historyInfo");
+
+        let salaryHistory = [];
+
+        // Форматирование денежных значений
+        function formatMoney(value) {
+            return Number(value || 0).toLocaleString("ru-RU", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + " ₽";
+        }
+
+        // Форматирование месяца
+        function formatMonth(month) {
+            if (!month) return "—";
+
+            const parts = month.split("-");
+
+            if (parts.length !== 2) return month;
+
+            const date = new Date(
+                Number(parts[0]),
+                Number(parts[1]) - 1,
+                1
+            );
+
+            return date.toLocaleDateString("ru-RU", {
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        // Переключение вкладок
+        document.querySelectorAll(".tab-button").forEach(button => {
+            button.addEventListener("click", async () => {
+
+                document.querySelectorAll(".tab-button").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                document.querySelectorAll(".tab-content").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                const tabId = button.dataset.tab;
+                document.getElementById(tabId).classList.add("active");
+
+                if (tabId === "historyTab") {
+                    await loadSalaryHistory();
+                }
+            });
+        });
+
+        // Загрузка сотрудников
+        async function loadEmployees() {
+            try {
+                const response = await fetch(`${API_URL}/employees`);
+
+                if (!response.ok) {
+                    throw new Error("Не удалось загрузить сотрудников.");
+                }
+
+                const employees = await response.json();
+
+                employeeSelect.innerHTML =
+                    '<option value="">Выберите сотрудника</option>';
+
+                employees.forEach(employee => {
+
+                    const id = employee.id ?? employee.employeeId;
+                    const name = employee.fullName ?? employee.name;
+
+                    const option = document.createElement("option");
+
+                    option.value = id;
+                    option.textContent = name;
+
+                    option.dataset.salary = employee.salary ?? 0;
+
+                    employeeSelect.appendChild(option);
+                });
+
+            } catch (error) {
+                employeeSelect.innerHTML =
+                    '<option value="">Ошибка загрузки сотрудников</option>';
+
+                console.error(error);
+            }
+        }
+
+        // Выбор сотрудника
+        employeeSelect.addEventListener("change", async () => {
+
+            const selectedOption =
+                employeeSelect.options[employeeSelect.selectedIndex];
+
+            const employeeId = employeeSelect.value;
+
+            employeeIdInput.value = employeeId || "";
+
+            if (selectedOption && employeeId) {
+                document.getElementById("baseSalary").value =
+                    selectedOption.dataset.salary || 0;
+            }
+
+            await loadCumulativeIncome();
+
+            if (document.getElementById("historyTab").classList.contains("active")) {
+                await loadSalaryHistory();
+            }
+        });
+
+        // Изменение месяца
+        monthInput.addEventListener("change", loadCumulativeIncome);
+
+        // Получение накопленного дохода из предыдущих месяцев
+        async function loadCumulativeIncome() {
+
+            const employeeId = employeeIdInput.value;
+            const selectedMonth = monthInput.value;
+
+            cumulativeInput.value = 0;
+
+            if (!employeeId || !selectedMonth) return;
+
+            try {
+                const response = await fetch(
+                    `${API_URL}/salary/history/${employeeId}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Не удалось загрузить историю зарплаты.");
+                }
+
+                const history = await response.json();
+
+                const previousRecords = history
+                    .filter(item => item.month < selectedMonth)
+                    .sort((a, b) => a.month.localeCompare(b.month));
+
+                if (previousRecords.length > 0) {
+                    const lastRecord =
+                        previousRecords[previousRecords.length - 1];
+
+                    cumulativeInput.value = lastRecord.cumulative ?? 0;
+                }
+
+            } catch (error) {
+                console.error("Ошибка загрузки накопленного дохода:", error);
+            }
+        }
+
+        // Расчёт зарплаты
+        salaryForm.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            calculationError.textContent = "";
+            resultCard.style.display = "none";
+
+            const employeeId = Number(employeeIdInput.value);
+
+            if (!employeeId) {
+                calculationError.textContent = "Сначала выберите сотрудника.";
+                return;
+            }
+
+            const request = {
+                employeeId: employeeId,
+                month: monthInput.value,
+                baseSalary: Number(document.getElementById("baseSalary").value),
+                kpiScore: Number(document.getElementById("kpiScore").value),
+                experienceCoef: Number(document.getElementById("experienceCoef").value),
+                departmentCoef: Number(document.getElementById("departmentCoef").value),
+                children: Number(document.getElementById("children").value),
+                cumulativeIncome: Number(cumulativeInput.value)
+            };
+
+            console.log("Отправляемые данные расчёта:", request);
+
+            try {
+                const response = await fetch(`${API_URL}/salary/calculate`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(request)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(errorText || "Ошибка расчёта зарплаты.");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("resultBonus").textContent =
+                    formatMoney(data.bonus);
+
+                document.getElementById("resultGross").textContent =
+                    formatMoney(data.gross);
+
+                document.getElementById("resultNdfl").textContent =
+                    formatMoney(data.ndfl);
+
+                document.getElementById("resultNet").textContent =
+                    formatMoney(data.net);
+
+                document.getElementById("resultCumulative").textContent =
+                    formatMoney(data.cumulative);
+
+                document.getElementById("resultReason").textContent =
+                    data.reason || "";
+
+                cumulativeInput.value = data.cumulative ?? 0;
+
+                resultCard.style.display = "block";
+
+                if (document.getElementById("historyTab").classList.contains("active")) {
+                    await loadSalaryHistory();
+                }
+
+            } catch (error) {
+                calculationError.textContent =
+                    "Ошибка: " + error.message;
+
+                console.error(error);
+            }
+        });
+
+        // Загрузка истории начислений
+        async function loadSalaryHistory() {
+
+            const employeeId = employeeIdInput.value;
+
+            historyTableBody.innerHTML = "";
+            historyError.textContent = "";
+
+            if (!employeeId) {
+                historyEmpty.style.display = "block";
+                historyEmpty.textContent = "Сначала выберите сотрудника.";
+                historyInfo.textContent = "История начислений выбранного сотрудника.";
+                return;
+            }
+
+            historyInfo.textContent =
+                `История начислений сотрудника с ID ${employeeId}.`;
+
+            historyEmpty.style.display = "block";
+            historyEmpty.textContent = "Загрузка истории...";
+
+            try {
+                const response = await fetch(
+                    `${API_URL}/salary/history/${employeeId}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Не удалось загрузить историю начислений.");
+                }
+
+                salaryHistory = await response.json();
+
+                salaryHistory.sort((a, b) =>
+                    b.month.localeCompare(a.month)
+                );
+
+                historyTableBody.innerHTML = "";
+
+                if (salaryHistory.length === 0) {
+                    historyEmpty.style.display = "block";
+                    historyEmpty.textContent =
+                        "У этого сотрудника пока нет начислений.";
+                    return;
+                }
+
+                historyEmpty.style.display = "none";
+
+                salaryHistory.forEach(item => {
+
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        formatMonth(item.month),
+                        formatMoney(item.bonus),
+                        formatMoney(item.gross),
+                        formatMoney(item.ndfl),
+                        formatMoney(item.net),
+                        formatMoney(item.cumulative)
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    historyTableBody.appendChild(row);
+                });
+
+            } catch (error) {
+                historyEmpty.style.display = "none";
+                historyError.textContent = error.message;
+
+                console.error("Ошибка загрузки истории:", error);
+            }
+        }
+
+        // Обновление истории по кнопке
+        document.getElementById("refreshHistory")
+            .addEventListener("click", loadSalaryHistory);
+
+        // Текущий месяц по умолчанию
+        const now = new Date();
+
+        monthInput.value =
+            `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+        // Первоначальная загрузка
+        loadEmployees();
+    </script>
+
+</body>
+</html>
