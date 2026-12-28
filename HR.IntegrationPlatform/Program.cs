@@ -32,6 +32,18 @@ Console.WriteLine("AppSettings: " + builder.Configuration["ServiceEndpoints:Serv
 // Регистрация контроллеров
 builder.Services.AddControllers();
 
+// Настройка CORS для Netlify
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("NetlifyFrontend", policy =>
+    {
+        policy
+            .WithOrigins("https://whimsical-parfait-49e65e.netlify.app")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -66,6 +78,9 @@ app.UseStaticFiles();
 
 // HTTPS
 app.UseHttpsRedirection();
+
+// Разрешение запросов с Netlify
+app.UseCors("NetlifyFrontend");
 
 // Авторизация
 app.UseAuthorization();
