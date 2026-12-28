@@ -1,0 +1,1047 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сотрудники — HR Integration Platform</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .back-link:hover {
+                text-decoration: underline;
+            }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .tab-button {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+            .tab-button:hover {
+                background: #edf2fa;
+            }
+
+            .tab-button.active {
+                background: var(--primary);
+                color: white;
+                border-color: var(--primary);
+            }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .section-card,
+        .result-card,
+        .candidate-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .result-item {
+            background: #f5f7fc;
+            border-radius: 10px;
+            padding: 16px;
+            min-width: 0;
+        }
+
+            .result-item strong {
+                display: block;
+                color: var(--muted);
+                font-size: 13px;
+                margin-bottom: 7px;
+            }
+
+            .result-item span {
+                display: block;
+                font-size: 19px;
+                font-weight: 650;
+                overflow-wrap: anywhere;
+            }
+
+        .risk-high {
+            color: #d04444;
+        }
+
+        .risk-medium {
+            color: #c18425;
+        }
+
+        .risk-low {
+            color: #27966a;
+        }
+
+        .candidate-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .candidate-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+        }
+
+        .candidate-score {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .candidate-reason {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            margin-top: 12px;
+        }
+
+        .candidate-place {
+            display: inline-block;
+            background: #edf2fa;
+            color: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #f5f7fc;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+            .message.error {
+                background: #fff0f0;
+                color: #bd3434;
+            }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .tab-button {
+                flex: 1 1 100%;
+            }
+
+            .section-card,
+            .result-card,
+            .candidate-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>HR Integration Platform</h1>
+            <p>Единая платформа управления кадровыми сервисами</p>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <a href="../index.html" class="back-link">← На главную</a>
+
+        <h2>Управление сотрудниками</h2>
+        <p>Просмотр сотрудников, прогнозирование рисков и кадровая аналитика.</p>
+
+        <!-- Вкладки -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="employeesTab">
+                Сотрудники
+            </button>
+
+            <button class="tab-button" data-tab="loadTab">
+                Загрузка подразделения
+            </button>
+
+            <button class="tab-button" data-tab="candidatesTab">
+                Оценка кандидатов
+            </button>
+        </div>
+
+        <!-- ВКЛАДКА 1: СОТРУДНИКИ -->
+        <section id="employeesTab" class="tab-content active">
+
+            <div class="section-card">
+                <h2>Список сотрудников</h2>
+                <p>Данные, полученные из HR.ServiceA.</p>
+
+                <button type="button" id="loadEmployeesButton">
+                    Обновить список
+                </button>
+
+                <div id="employeesMessage" class="message hidden"></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>ФИО</th>
+                                <th>Стаж (мес.)</th>
+                                <th>Зарплата</th>
+                                <th>Повышение</th>
+                                <th>Переработки</th>
+                                <th>Оценка руководителя</th>
+                                <th>Без отпуска (мес.)</th>
+                                <th>Прогноз</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTable">
+                            <tr>
+                                <td colspan="9">Загрузка данных...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>Прогноз риска увольнения</h2>
+                <p>Выберите сотрудника в таблице, чтобы рассчитать его риск увольнения.</p>
+
+                <div id="forecastResult" class="hidden">
+                    <div class="result-card">
+                        <h3>Результат прогнозирования</h3>
+
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <strong>Сотрудник</strong>
+                                <span id="forecastName">—</span>
+                            </div>
+
+                            <div class="result-item">
+                                <strong>Уровень риска</strong>
+                                <span id="riskLevel">—</span>
+                            </div>
+
+                            <div class="result-item">
+                                <strong>Вероятность риска</strong>
+                                <span id="riskScore">—</span>
+                            </div>
+
+                            <div class="result-item">
+                                <strong>Рекомендация</strong>
+                                <span id="recommendation">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="forecastMessage" class="message hidden"></div>
+            </div>
+
+        </section>
+
+        <!-- ВКЛАДКА 2: ЗАГРУЗКА ПОДРАЗДЕЛЕНИЯ -->
+        <section id="loadTab" class="tab-content">
+
+            <div class="section-card">
+                <h2>Прогноз загрузки подразделения</h2>
+
+                <p>
+                    Расчёт недельной доступности сотрудников
+                    с учётом запланированных отпусков.
+                </p>
+
+                <form id="loadForm">
+
+                    <label for="department">Подразделение</label>
+                    <input type="text"
+                           id="department"
+                           value="Отдел кадров"
+                           placeholder="Например, Отдел кадров"
+                           required>
+
+                    <label for="totalEmployees">
+                        Общее количество сотрудников
+                    </label>
+
+                    <input type="number"
+                           id="totalEmployees"
+                           value="10"
+                           min="1"
+                           required>
+
+                    <label for="year">Расчётный год</label>
+
+                    <select id="year" required>
+                        <option value="2026">2026</option>
+                        <option value="2027" selected>2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                    </select>
+
+                    <button type="submit" id="calculateLoadButton">
+                        Рассчитать загрузку
+                    </button>
+
+                </form>
+
+                <div id="loadMessage" class="message hidden"></div>
+            </div>
+
+            <div id="loadResult" class="hidden">
+
+                <div class="result-card">
+
+                    <h3>Результаты расчёта</h3>
+
+                    <div class="result-grid">
+
+                        <div class="result-item">
+                            <strong>Подразделение</strong>
+                            <span id="loadDepartment">—</span>
+                        </div>
+
+                        <div class="result-item">
+                            <strong>Всего сотрудников</strong>
+                            <span id="loadTotal">—</span>
+                        </div>
+
+                        <div class="result-item">
+                            <strong>Среднее количество доступных сотрудников</strong>
+                            <span id="loadWorking">—</span>
+                        </div>
+
+                        <div class="result-item">
+                            <strong>Средняя доступность</strong>
+                            <span id="loadPercent">—</span>
+                        </div>
+
+                    </div>
+
+                    <h3 style="margin-top: 25px;">
+                        Недельная загрузка подразделения
+                    </h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Неделя</th>
+                                    <th>Всего сотрудников</th>
+                                    <th>В отпуске</th>
+                                    <th>На больничном</th>
+                                    <th>В командировке</th>
+                                    <th>Доступны</th>
+                                    <th>Доступность</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="loadTable">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ВКЛАДКА 3: ОЦЕНКА КАНДИДАТОВ -->
+        <section id="candidatesTab" class="tab-content">
+
+            <div class="section-card">
+                <h2>Оценка кандидатов</h2>
+
+                <p>
+                    Сравнение кандидатов по опыту, образованию,
+                    навыкам и зарплатным ожиданиям.
+                </p>
+
+                <form id="candidatesForm">
+
+                    <h3>Требования к вакансии</h3>
+
+                    <label for="requiredExperience">Требуемый опыт (лет)</label>
+                    <input type="number"
+                           id="requiredExperience"
+                           value="5"
+                           min="0"
+                           required>
+
+                    <label for="requiredEducation">Требуемое образование</label>
+                    <input type="text"
+                           id="requiredEducation"
+                           value="высшее"
+                           required>
+
+                    <label for="maxSalary">Максимальная зарплата</label>
+                    <input type="number"
+                           id="maxSalary"
+                           value="100000"
+                           min="0"
+                           required>
+
+                    <hr>
+
+                    <h3>Кандидат 1</h3>
+
+                    <label for="candidate1Name">ФИО</label>
+                    <input type="text"
+                           id="candidate1Name"
+                           value="Петров Пётр"
+                           required>
+
+                    <label for="candidate1Experience">Опыт (лет)</label>
+                    <input type="number"
+                           id="candidate1Experience"
+                           value="6"
+                           min="0"
+                           required>
+
+                    <label for="candidate1Education">Образование</label>
+                    <input type="text"
+                           id="candidate1Education"
+                           value="высшее"
+                           required>
+
+                    <label for="candidate1Skills">Соответствие навыков (%)</label>
+                    <input type="number"
+                           id="candidate1Skills"
+                           value="90"
+                           min="0"
+                           max="100"
+                           required>
+
+                    <label for="candidate1Salary">Ожидаемая зарплата</label>
+                    <input type="number"
+                           id="candidate1Salary"
+                           value="90000"
+                           min="0"
+                           required>
+
+                    <label for="candidate1Recommendations">Оценка рекомендаций</label>
+                    <input type="number"
+                           id="candidate1Recommendations"
+                           value="80"
+                           min="0"
+                           max="100"
+                           required>
+
+                    <hr>
+
+                    <h3>Кандидат 2</h3>
+
+                    <label for="candidate2Name">ФИО</label>
+                    <input type="text"
+                           id="candidate2Name"
+                           value="Сидоров Алексей"
+                           required>
+
+                    <label for="candidate2Experience">Опыт (лет)</label>
+                    <input type="number"
+                           id="candidate2Experience"
+                           value="3"
+                           min="0"
+                           required>
+
+                    <label for="candidate2Education">Образование</label>
+                    <input type="text"
+                           id="candidate2Education"
+                           value="высшее"
+                           required>
+
+                    <label for="candidate2Skills">Соответствие навыков (%)</label>
+                    <input type="number"
+                           id="candidate2Skills"
+                           value="95"
+                           min="0"
+                           max="100"
+                           required>
+
+                    <label for="candidate2Salary">Ожидаемая зарплата</label>
+                    <input type="number"
+                           id="candidate2Salary"
+                           value="85000"
+                           min="0"
+                           required>
+
+                    <label for="candidate2Recommendations">Оценка рекомендаций</label>
+                    <input type="number"
+                           id="candidate2Recommendations"
+                           value="90"
+                           min="0"
+                           max="100"
+                           required>
+
+                    <button type="submit">Оценить кандидатов</button>
+
+                </form>
+
+                <div id="candidatesMessage" class="message hidden"></div>
+            </div>
+
+            <div id="candidatesResult" class="hidden">
+
+                <div class="result-card">
+                    <h3>Рейтинг кандидатов</h3>
+
+                    <div id="candidateCards" class="candidate-cards"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>HR Integration Platform © 2026</p>
+    </footer>
+
+    <script>
+
+        const API_URL = "/api/Integration";
+
+        let employees = [];
+
+        // Переключение вкладок
+        document.querySelectorAll(".tab-button").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll(".tab-button").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                document.querySelectorAll(".tab-content").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                document.getElementById(button.dataset.tab)
+                    .classList.add("active");
+
+            });
+
+        });
+
+        // Универсальный запрос к API
+        async function sendRequest(url, data = null) {
+
+            const options = {
+                method: data === null ? "GET" : "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            };
+
+            if (data !== null) {
+                options.body = JSON.stringify(data);
+            }
+
+            const response = await fetch(url, options);
+
+            if (!response.ok) {
+
+                const errorText = await response.text();
+
+                throw new Error(
+                    `Ошибка ${response.status}: ${errorText}`
+                );
+
+            }
+
+            return await response.json();
+
+        }
+
+        // Показ сообщения
+        function showMessage(elementId, message, isError = false) {
+
+            const element = document.getElementById(elementId);
+
+            element.textContent = message;
+
+            element.classList.remove("hidden", "error");
+
+            if (isError) {
+                element.classList.add("error");
+            }
+
+        }
+
+        function hideMessage(elementId) {
+
+            document.getElementById(elementId)
+                .classList.add("hidden");
+
+        }
+
+        // 1. Загрузка сотрудников
+        async function loadEmployees() {
+
+            const table = document.getElementById("employeesTable");
+
+            hideMessage("employeesMessage");
+
+            table.innerHTML = `
+                    <tr>
+                        <td colspan="9">Загрузка...</td>
+                    </tr>
+                `;
+
+            try {
+
+                employees = await sendRequest(`${API_URL}/employees`);
+
+                table.innerHTML = "";
+
+                if (!employees || employees.length === 0) {
+
+                    table.innerHTML = `
+                            <tr>
+                                <td colspan="9">Сотрудники не найдены</td>
+                            </tr>
+                        `;
+
+                    return;
+
+                }
+
+                employees.forEach(employee => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                            <td>${employee.id}</td>
+                            <td>${employee.fullName}</td>
+                            <td>${employee.experienceMonths}</td>
+                            <td>${Number(employee.salary).toLocaleString("ru-RU")} ₽</td>
+                            <td>${employee.hasPromotionLast18Months ? "Да" : "Нет"}</td>
+                            <td>${employee.overtimePercent}%</td>
+                            <td>${employee.managerRating}</td>
+                            <td>${employee.monthsWithoutVacation}</td>
+                            <td>
+                                <button type="button" class="forecast-button">
+                                    Рассчитать
+                                </button>
+                            </td>
+                        `;
+
+                    row.querySelector(".forecast-button")
+                        .addEventListener("click", () => {
+                            calculateForecast(employee);
+                        });
+
+                    table.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                table.innerHTML = `
+                        <tr>
+                            <td colspan="9">Не удалось загрузить сотрудников</td>
+                        </tr>
+                    `;
+
+                showMessage("employeesMessage", error.message, true);
+
+            }
+
+        }
+
+        // 2. Прогноз риска увольнения
+        async function calculateForecast(employee) {
+
+            hideMessage("forecastMessage");
+
+            const result = document.getElementById("forecastResult");
+
+            result.classList.add("hidden");
+
+            try {
+
+                const data = await sendRequest(
+                    `${API_URL}/employees/forecast`,
+                    employee
+                );
+
+                document.getElementById("forecastName").textContent =
+                    employee.fullName;
+
+                const riskLevel = document.getElementById("riskLevel");
+
+                riskLevel.textContent = data.riskLevel;
+
+                riskLevel.className = "";
+
+                if (data.riskLevel.toLowerCase() === "high") {
+
+                    riskLevel.classList.add("risk-high");
+
+                } else if (data.riskLevel.toLowerCase() === "medium") {
+
+                    riskLevel.classList.add("risk-medium");
+
+                } else {
+
+                    riskLevel.classList.add("risk-low");
+
+                }
+
+                document.getElementById("riskScore").textContent =
+                    `${(data.riskScore * 100).toFixed(1)}%`;
+
+                document.getElementById("recommendation").textContent =
+                    data.recommendation;
+
+                result.classList.remove("hidden");
+
+            } catch (error) {
+
+                showMessage("forecastMessage", error.message, true);
+
+            }
+
+        }
+
+        // 3. Расчёт загрузки подразделения
+        document.getElementById("loadForm")
+            .addEventListener("submit", async event => {
+
+                event.preventDefault();
+
+                hideMessage("loadMessage");
+
+                const result = document.getElementById("loadResult");
+
+                result.classList.add("hidden");
+
+                const button = document.getElementById("calculateLoadButton");
+
+                button.disabled = true;
+
+                button.textContent = "Выполняется расчёт...";
+
+                const request = {
+
+                    department: document.getElementById("department").value.trim(),
+
+                    totalEmployees: Number(
+                        document.getElementById("totalEmployees").value
+                    ),
+
+                    year: Number(
+                        document.getElementById("year").value
+                    )
+
+                };
+
+                try {
+
+                    const data = await sendRequest(
+                        `${API_URL}/load/department`,
+                        request
+                    );
+
+                    if (!data || !Array.isArray(data.weeks)) {
+
+                        throw new Error(
+                            "Сервер вернул данные в неожиданном формате."
+                        );
+
+                    }
+
+                    if (data.weeks.length === 0) {
+
+                        throw new Error(
+                            "Нет данных для отображения загрузки."
+                        );
+
+                    }
+
+                    document.getElementById("loadDepartment").textContent =
+                        data.department;
+
+                    document.getElementById("loadTotal").textContent =
+                        request.totalEmployees;
+
+                    const table = document.getElementById("loadTable");
+
+                    table.innerHTML = "";
+
+                    let totalWorking = 0;
+                    let totalLoad = 0;
+
+                    data.weeks.forEach(week => {
+
+                        totalWorking += week.working;
+                        totalLoad += week.load;
+
+                        const row = document.createElement("tr");
+
+                        row.innerHTML = `
+                                <td>${week.week}</td>
+                                <td>${week.total}</td>
+                                <td>${week.onVacation}</td>
+                                <td>${week.sick}</td>
+                                <td>${week.businessTrip}</td>
+                                <td>${week.working}</td>
+                                <td>${(week.load * 100).toFixed(1)}%</td>
+                            `;
+
+                        table.appendChild(row);
+
+                    });
+
+                    const averageWorking =
+                        totalWorking / data.weeks.length;
+
+                    const averageLoad =
+                        totalLoad / data.weeks.length;
+
+                    document.getElementById("loadWorking").textContent =
+                        averageWorking.toFixed(1);
+
+                    document.getElementById("loadPercent").textContent =
+                        `${(averageLoad * 100).toFixed(1)}%`;
+
+                    result.classList.remove("hidden");
+
+                } catch (error) {
+
+                    showMessage(
+                        "loadMessage",
+                        error.message,
+                        true
+                    );
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent = "Рассчитать загрузку";
+
+                }
+
+            });
+
+        // 4. Оценка кандидатов
+        document.getElementById("candidatesForm")
+            .addEventListener("submit", async event => {
+
+                event.preventDefault();
+
+                hideMessage("candidatesMessage");
+
+                const result = document.getElementById("candidatesResult");
+
+                result.classList.add("hidden");
+
+                const candidates = [
+
+                    {
+                        id: 1,
+
+                        fullName: document.getElementById("candidate1Name").value,
+
+                        experienceYears: Number(
+                            document.getElementById("candidate1Experience").value
+                        ),
+
+                        education: document.getElementById("candidate1Education").value,
+
+                        skillsMatchPercent: Number(
+                            document.getElementById("candidate1Skills").value
+                        ),
+
+                        salaryExpectation: Number(
+                            document.getElementById("candidate1Salary").value
+                        ),
+
+                        recommendationsScore: Number(
+                            document.getElementById("candidate1Recommendations").value
+                        )
+
+                    },
+
+                    {
+                        id: 2,
+
+                        fullName: document.getElementById("candidate2Name").value,
+
+                        experienceYears: Number(
+                            document.getElementById("candidate2Experience").value
+                        ),
+
+                        education: document.getElementById("candidate2Education").value,
+
+                        skillsMatchPercent: Number(
+                            document.getElementById("candidate2Skills").value
+                        ),
+
+                        salaryExpectation: Number(
+                            document.getElementById("candidate2Salary").value
+                        ),
+
+                        recommendationsScore: Number(
+                            document.getElementById("candidate2Recommendations").value
+                        )
+
+                    }
+
+                ];
+
+                const request = {
+
+                    candidates: candidates,
+
+                    requiredExperience: Number(
+                        document.getElementById("requiredExperience").value
+                    ),
+
+                    requiredEducation:
+                        document.getElementById("requiredEducation").value,
+
+                    maxSalary: Number(
+                        document.getElementById("maxSalary").value
+                    )
+
+                };
+
+                try {
+
+                    const data = await sendRequest(
+                        `${API_URL}/candidates/score`,
+                        request
+                    );
+
+                    const sortedResults = [...data].sort(
+                        (a, b) => b.score - a.score
+                    );
+
+                    const container =
+                        document.getElementById("candidateCards");
+
+                    container.innerHTML = "";
+
+                    sortedResults.forEach((candidate, index) => {
+
+                        const originalCandidate = candidates.find(
+                            item => item.id === candidate.candidateId
+                        );
+
+                        const card = document.createElement("div");
+
+                        card.className = "candidate-card";
+
+                        const place = document.createElement("span");
+
+                        place.className = "candidate-place";
+
+                        place.textContent = index === 0
+                            ? "Лучший кандидат"
+                            : `Место ${index + 1}`;
+
+                        const heading = document.createElement("h3");
+
+                        heading.textContent = originalCandidate
+                            ? originalCandidate.fullName
+                            : `Кандидат ${candidate.candidateId}`;
+
+                        const score = document.createElement("div");
+
+                        score.className = "candidate-score";
+
+                        score.textContent =
+                            `${(candidate.score * 100).toFixed(1)}%`;
+
+                        const reason = document.createElement("p");
+
+                        reason.className = "candidate-reason";
+
+                        reason.textContent = candidate.reason;
+
+                        card.append(place, heading, score, reason);
+
+                        container.appendChild(card);
+
+                    });
+
+                    result.classList.remove("hidden");
+
+                } catch (error) {
+
+                    showMessage(
+                        "candidatesMessage",
+                        error.message,
+                        true
+                    );
+
+                }
+
+            });
+
+        // Кнопка обновления списка сотрудников
+        document.getElementById("loadEmployeesButton")
+            .addEventListener("click", loadEmployees);
+
+        // Первоначальная загрузка сотрудников
+        loadEmployees();
+
+    </script>
+
+</body>
+</html>
